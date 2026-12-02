@@ -66,5 +66,5 @@ jobs:
         with:
           context: ./frontend
           push: true
-          tags: omkara1902/cloudnotes-frontend:latest
+          tags: omkara1902/cloudnotes-backend:latest
           
