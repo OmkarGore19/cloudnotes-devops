@@ -1,6 +1,6 @@
 # CloudNotes
 
-CloudNotes is a full-stack personal notes application built with **React, Django REST Framework, and MySQL**. It is an application-only starter: Docker, Compose, Nginx, and CI/CD configuration are intentionally not included, so you can implement and understand the containerization yourself.
+CloudNotes is a full-stack personal notes application built with **React, Django REST Framework, and MySQL**. The container and deployment setup is intended for learning and customization.
 
 ## Features
 
@@ -41,6 +41,7 @@ cloudnotes/
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
+│   │   ├── api.test.js
 │   │   ├── api.js
 │   │   ├── main.jsx
 │   │   └── styles.css
@@ -165,7 +166,9 @@ For protected endpoints, send `Authorization: Bearer <access-token>`.
 
 ## Run tests
 
-The test suite can use SQLite so you don't need to change or seed your development MySQL database. From the `backend` directory with the virtual environment activated, run in PowerShell:
+### Backend
+
+The backend tests use SQLite so you don't need to change or seed your development MySQL database. From the `backend` directory with the virtual environment activated, run in PowerShell:
 
 ```powershell
 $env:DATABASE_ENGINE = "sqlite"
@@ -173,6 +176,16 @@ $env:DJANGO_SECRET_KEY = "local-test-only-secret-key"
 python manage.py test
 Remove-Item Env:DATABASE_ENGINE
 Remove-Item Env:DJANGO_SECRET_KEY
+```
+
+### Frontend
+
+From the `frontend` directory, install dependencies and run the Node.js test suite:
+
+```powershell
+npm ci
+npm test
+npm run build
 ```
 
 ## Notes before deployment

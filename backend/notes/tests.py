@@ -31,6 +31,34 @@ class NotesApiTests(TestCase):
         self.assertEqual(response.status_code, 201)
         self.assertTrue(Note.objects.filter(owner=self.alice, title="My note").exists())
 
+    def test_registration_normalizes_email_and_hashes_password(self):
+        response = self.client.post(
+            "/api/auth/register/",
+            {
+                "username": "charlie",
+                "email": "  Charlie@Example.com ",
+                "password": "SecurePass123!",
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, 201)
+        user = User.objects.get(username="charlie")
+        self.assertEqual(user.email, "charlie@example.com")
+        self.assertTrue(user.check_password("SecurePass123!"))
+
+    def test_registration_rejects_duplicate_email_case_insensitively(self):
+        response = self.client.post(
+            "/api/auth/register/",
+            {
+                "username": "another-alice",
+                "email": "ALICE@EXAMPLE.COM",
+                "password": "SecurePass123!",
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("email", response.data)
+
     def test_users_only_see_their_own_notes(self):
         Note.objects.create(owner=self.alice, title="Alice note", content="Private to Alice")
         Note.objects.create(owner=self.bob, title="Bob note", content="Private to Bob")
