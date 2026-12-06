@@ -4,7 +4,7 @@ name: Matrix and cron
 
 on:
   schedule:
-    - cron: "16 13 * * *"
+    - cron: "24 13 * * *"
     # Runs every day at 16:46 IST (11:16 UTC)
   workflow_dispatch:
 
