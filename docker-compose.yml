@@ -13,8 +13,7 @@ services:
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1",
-             "-u", "cloudnotes_app", "--password=${DB_PASSWORD}"]
+      test: ["CMD", "mysqladmin", "ping", "--silent", "-h", "localhost"]
       interval: 10s
       timeout: 5s
       retries: 10
