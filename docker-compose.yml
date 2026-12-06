@@ -75,3 +75,5 @@ volumes:
 networks:
   notes_net:
     driver: bridge
+
+    
