@@ -4,15 +4,15 @@ name: Matrix and cron
 
 on:
   schedule:
-    - cron: "0 0 * * *"
-    # Runs every day at midnight
+    - cron: "16 13 * * *"
+    # Runs every day at 16:46 IST (11:16 UTC)
   workflow_dispatch:
 
 jobs:
   matrix_job:
     runs-on: ubuntu-latest
     env:
-        docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
+      docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
     strategy:
       matrix:
         python-version: [3.8, 3.9, 3.10]
