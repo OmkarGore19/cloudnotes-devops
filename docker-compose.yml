@@ -30,7 +30,6 @@ services:
     image: omkara1902/cloudnotes-backend:latest
     container_name: notes_backend
     restart: unless-stopped
-    env_file: .env
     environment:
       DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}"
       DJANGO_DEBUG: "False"
